@@ -1,18 +1,23 @@
 {
-  "description": "A Model Context Protocol (MCP) server that provides weather information tools for AI assistants",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "description": "An MCP server that provides weather information tools for AI assistants",
   "name": "io.github.sanamhub/mcp-nuget",
+  "version": "0.1.0",
   "packages": [
     {
-      "registry_name": "nuget",
-      "name": "mcp",
-      "version": "0.0.1",
-      "package_arguments": [],
-      "environment_variables": [
+      "registryType": "nuget",
+      "identifier": "mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [],
+      "environmentVariables": [
         {
           "name": "WEATHER_CHOICES",
           "description": "Comma separated list of weather descriptions",
-          "is_required": false,
-          "is_secret": false
+          "isRequired": false,
+          "isSecret": false
         }
       ]
     }
@@ -20,8 +25,5 @@
   "repository": {
     "url": "https://github.com/sanamhub/mcp-nuget",
     "source": "github"
-  },
-  "version_detail": {
-    "version": "0.0.1"
   }
 }

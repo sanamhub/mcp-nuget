@@ -2,6 +2,8 @@
 
 A Model Context Protocol (MCP) server to try NuGet MCP support that provides weather information tools for AI assistants. This server is built using C# and the official ModelContextProtocol SDK.
 
+**Status:** sample server. It returns random weather, not real forecasts. The source is at 0.1.0; the version on NuGet stays 0.0.1 until 0.1.0 is published.
+
 ## Overview
 
 This MCP server exposes weather-related tools that can be used by AI assistants like Claude, GitHub Copilot, and other MCP-compatible clients. The server provides random weather information for cities based on configurable weather conditions.
@@ -10,7 +12,7 @@ This MCP server exposes weather-related tools that can be used by AI assistants 
 
 - **Weather Information Tool**: Get random weather descriptions for any city
 - **Configurable Weather Options**: Customize available weather conditions via environment variables
-- **Cross-Platform**: Built on .NET 9.0 with cross-platform support
+- **Cross-Platform**: Built on .NET 10 (LTS)
 - **Easy Integration**: Works with VS Code, Visual Studio, and other MCP-compatible environments
 
 ## Installation
@@ -45,7 +47,7 @@ dotnet tool install --local mcp
 
    ```bash
    dotnet build
-   dotnet run
+   dotnet run --project mcp.csproj
    ```
 
 ## Configuration
@@ -60,7 +62,7 @@ Create a `.vscode/mcp.json` file in your workspace:
     "mcp-weather": {
       "type": "stdio",
       "command": "dnx",
-      "args": ["mcp@0.0.1", "--yes"],
+      "args": ["mcp@0.1.0", "--yes"],
       "env": {
         "WEATHER_CHOICES": "sunny,cloudy,rainy,snowy,stormy"
       }
@@ -79,7 +81,7 @@ Create a `.mcp.json` file in your solution directory:
     "mcp-weather": {
       "type": "stdio",
       "command": "dnx",
-      "args": ["mcp@0.0.1", "--yes"],
+      "args": ["mcp@0.1.0", "--yes"],
       "env": {
         "WEATHER_CHOICES": "sunny,cloudy,rainy,snowy,stormy"
       }
@@ -98,7 +100,7 @@ For testing from source code:
     "mcp-weather": {
       "type": "stdio",
       "command": "dotnet",
-      "args": ["run", "--project", "."],
+      "args": ["run", "--project", "mcp.csproj"],
       "env": {
         "WEATHER_CHOICES": "sunny,humid,freezing,perfect,stormy"
       }
@@ -134,8 +136,8 @@ Assistant: The weather in New York is sunny.
 
 ### Prerequisites
 
-- .NET 9.0 SDK or later
-- Visual Studio 2022 or VS Code
+- .NET 10 SDK or later (also required for `dnx`)
+- Any editor
 
 ### Building
 
@@ -152,7 +154,7 @@ dotnet test
 ### Packaging
 
 ```bash
-dotnet pack -c Release
+dotnet pack mcp.csproj -c Release
 ```
 
 The package will be created in `bin/Release/mcp.{version}.nupkg`.
@@ -161,12 +163,12 @@ The package will be created in `bin/Release/mcp.{version}.nupkg`.
 
 To publish a new version to NuGet:
 
-1. Update the version in `mcp.csproj`
+1. Update `Version` in `mcp.csproj`
 2. Update the version in `.mcp/server.json`
 3. Build and pack:
 
    ```bash
-   dotnet pack -c Release
+   dotnet pack mcp.csproj -c Release
    ```
 
 4. Publish:
