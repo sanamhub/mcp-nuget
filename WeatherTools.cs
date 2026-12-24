@@ -3,18 +3,20 @@ using ModelContextProtocol.Server;
 
 public class WeatherTools
 {
+    private const string DefaultChoices = "balmy,rainy,stormy";
+
     [McpServerTool]
     [Description("Describes random weather in the provided city.")]
     public string GetCityWeather(
-    [Description("Name of the city to return weather for")] string city)
+        [Description("Name of the city to return weather for")] string city)
     {
-        var weather = Environment.GetEnvironmentVariable("WEATHER_CHOICES");
-        if (string.IsNullOrWhiteSpace(weather))
-            weather = "balmy,rainy,stormy";
+        var choices = Parse(Environment.GetEnvironmentVariable("WEATHER_CHOICES"));
+        if (choices.Length == 0)
+            choices = Parse(DefaultChoices);
 
-        var weatherChoices = weather.Split(",");
-        var selectedWeatherIndex = Random.Shared.Next(0, weatherChoices.Length);
-
-        return $"The weather in {city} is {weatherChoices[selectedWeatherIndex]}.";
+        return $"The weather in {city} is {choices[Random.Shared.Next(choices.Length)]}.";
     }
+
+    private static string[] Parse(string? value) =>
+        value?.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries) ?? [];
 }
